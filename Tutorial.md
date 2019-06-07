@@ -25,7 +25,7 @@ Once Bioconda is available, you may install `wg-blimp` using the following comma
 ```
 conda create -n wg-blimp wg-blimp python=3.6
 ```
-This will create a new `conda` environment containing the `wg-blimp` installation. Please note that the installation process will require ~1GB of space and might take a while because all tools used by `wg-blimp` need to be downloaded and installed. The requirement of `python=3.6` is necessary at the moment to substantially increase installation speed.
+This will create a new `conda` environment containing the `wg-blimp` installation. Please note that the installation process will require ~3GB of space and might take a while because all tools used by `wg-blimp` need to be downloaded and installed. The requirement of `python=3.6` is necessary at the moment to substantially increase installation speed.
 
 ## Running wg-blimp
 
@@ -57,7 +57,7 @@ Commands:
 
 Whenever you don't know what command or parameters to use, you may use `wg-blimp --help` to gain information about the correct syntax to use. As displayed by the help message, there are multiple ways to run `wg-blimp`: You can either directly invoke the full workflow with a single command, or first create a configuration file and run the workflow using the created configuration file.
 
-### Invoke the whole workflow
+### Invoking the whole workflow
 
 You can use the command
 ```
@@ -77,6 +77,30 @@ If you are satisfied with the steps executed, you may use
 wg-blimp run-snakemake fastq/ lambda-phage.fa simulated1,simulated2 simulated3,simulated4 results --cores=4
 ```
 
-to actually invoke runing the whole pipeline.
+to actually invoke runing the whole pipeline. If everything runs without errors, a folder `results` containing all analysis data will show up. This folder contains the annotated DMR lists as well as methylation reports and QC data. Please note that a configuration file `results/config.yaml` is automatically generated to see which parameters have been used.
 
 ### Using configuration files
+
+When dealing with analysis pipelines it is often useful to inspect and manually change analysis parameters if necessary. `wg-blimp` provides commands to first create a configuration file, and then run the analysis workflow from the configuration file. To create a configuration file, you may use the command:
+
+```
+wg-blimp create-config fastq/ lambda-phage.fa simulated1,simulated2 simulated3,simulated4 results-from-config wg-blimp-config.yaml
+```
+
+This syntax is very similar to the `wg-blimp run-snakemake` command, but instead of running the whole workflow, only a file `wg-blimp-config.yaml` will be created. In this file, you may change parameters as you wish, and run the workflow later on (see [README](https://github.com/MarWoes/wg-blimp) for details on available parameters). Once you are satisfied with your configuration file, you can use
+```
+wg-blimp run-snakemake-from-config wg-blimp-config.yaml --cores=4
+```
+to invoke the actual analysis.
+
+### Accessing the Shiny interface
+Once snakemake finishes exectuion, you may use `wg-blimp`'s user interface to inspect the analysis results. To start a Shiny web server, you can use the command:
+```
+wg-blimp run-shiny results/config.yaml
+```
+
+Once the server is running, you can access the interface by opening [http://localhost:9898](http://localhost:9898) in any web browser that Shiny supports. Please note that the port Shiny listens on can be configured, for details you can use `wg-blimp run-shiny --help`.
+
+## Where to go from here
+
+Once you have finished this tutorial, you may have a deeper look at the repository's [README](https://github.com/MarWoes/wg-blimp). It contains some more in-depth explanations of pipeline parameters as well as another test dataset with some simulated human data. If you encounter any errors or have any wishes for features, feel free to write a mail to mar.w@wwu.de or open an issue [here](https://github.com/MarWoes/wg-blimp/issues) on GitHub!
