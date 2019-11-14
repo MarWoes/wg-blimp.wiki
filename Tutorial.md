@@ -4,9 +4,9 @@ This tutorial gives you a step-by-step description on how to use `wg-blimp`.
 
 ## Obtaining test data
 
-We provide a small toy dataset based on lambda phage DNA. The following download contains read data in .fastq format and the lambda reference sequence in .fasta format: [https://uni-muenster.sciebo.de/s/F6ma6V4NXdcHNuw](https://uni-muenster.sciebo.de/s/F6ma6V4NXdcHNuw)
+We provide a small toy dataset based on lambda phage DNA. The following download contains read data in .fastq format and the lambda reference sequence in .fasta format: [https://uni-muenster.sciebo.de/s/7vpqRSEATYcvlnP](https://uni-muenster.sciebo.de/s/7vpqRSEATYcvlnP)
 
-After extraction you should see a folder `fastq` containing read data and the file `lambda-phage.fa` containing the reference. There are 4 test samples in total: simulated1 to simulated4.
+After extraction you should see a folder `fastq` containing read data and the file `chr22.fasta` containing the reference. There are 4 test samples in total: blood1, blood2, sperm1 and sperm2.
 
 ## Installation
 
@@ -64,17 +64,17 @@ You can use the command
 wg-blimp run-snakemake --help
 ```
 
-to get a detailed information about the syntax for running the whole workflow. Please note that the `--genome_build` parameter may be set arbitrarily for this test dataset as only lambda phage DNA is analysed. Make sure your current working directory contains the downloaded `fastq/` dir and `lambda-phage.fa` reference.
+to get a detailed information about the syntax for running the whole workflow. Make sure your current working directory contains the downloaded `fastq/` dir and `chr22.fasta` reference.
 
 Before actually invoking a computationally heavy workflow, it is usually recommended to perform a dry run to see if everything is set up correctly:
 
 ```
-wg-blimp run-snakemake fastq/ lambda-phage.fa simulated1,simulated2 simulated3,simulated4 results --dry-run
+wg-blimp run-snakemake fastq/ chr22.fasta blood1,blood2 sperm1,sperm2 results --dry-run
 ```
 If you are satisfied with the steps executed, you may use
 
 ```
-wg-blimp run-snakemake fastq/ lambda-phage.fa simulated1,simulated2 simulated3,simulated4 results --cores=4
+wg-blimp run-snakemake fastq/ chr22.fasta blood1,blood2 sperm1,sperm2 results --cores=8
 ```
 
 to actually invoke runing the whole pipeline. If everything runs without errors, a folder `results` containing all analysis data will show up. This folder contains the annotated DMR lists as well as methylation reports and QC data. Please note that a configuration file `results/config.yaml` is automatically generated to see which parameters have been used.
@@ -84,17 +84,17 @@ to actually invoke runing the whole pipeline. If everything runs without errors,
 When dealing with analysis pipelines it is often useful to inspect and manually change analysis parameters if necessary. `wg-blimp` provides commands to first create a configuration file, and then run the analysis workflow from the configuration file. To create a configuration file, you may use the command:
 
 ```
-wg-blimp create-config fastq/ lambda-phage.fa simulated1,simulated2 simulated3,simulated4 results-from-config wg-blimp-config.yaml
+wg-blimp create-config --cores-per-job=4 chr22.fasta blood1,blood2 sperm1,sperm2 results-from-config wg-blimp-config.yaml
 ```
 
 This syntax is very similar to the `wg-blimp run-snakemake` command, but instead of running the whole workflow, only a file `wg-blimp-config.yaml` will be created. In this file, you may change parameters as you wish, and run the workflow later on (see [README](https://github.com/MarWoes/wg-blimp) for details on available parameters). Once you are satisfied with your configuration file, you can use
 ```
-wg-blimp run-snakemake-from-config wg-blimp-config.yaml --cores=4
+wg-blimp run-snakemake-from-config wg-blimp-config.yaml --cores=8
 ```
 to invoke the actual analysis.
 
 ### Accessing the Shiny interface
-Once snakemake finishes exectuion, you may use `wg-blimp`'s user interface to inspect the analysis results. To start a Shiny web server, you can use the command:
+Once Snakemake finishes exectuion, you may use `wg-blimp`'s user interface to inspect the analysis results. To start a Shiny web server, you can use the command:
 ```
 wg-blimp run-shiny results/config.yaml
 ```
@@ -103,4 +103,4 @@ Once the server is running, you can access the interface by opening [http://loca
 
 ## Where to go from here
 
-Once you have finished this tutorial, you may have a deeper look at the repository's [README](https://github.com/MarWoes/wg-blimp). It contains some more in-depth explanations of pipeline parameters as well as another test dataset with some simulated human data. If you encounter any errors or have any wishes for features, feel free to write a mail to mar.w@wwu.de or open an issue [here](https://github.com/MarWoes/wg-blimp/issues) on GitHub!
+Once you have finished this tutorial, you may have a deeper look at the repository's [README](https://github.com/MarWoes/wg-blimp),  it contains some more in-depth explanations of pipeline parameters. If you encounter any errors or have any wishes for features, feel free to write a mail to mar.w@wwu.de or open an issue [here](https://github.com/MarWoes/wg-blimp/issues) on GitHub!
