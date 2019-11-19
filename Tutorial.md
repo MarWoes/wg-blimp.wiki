@@ -4,7 +4,7 @@ This tutorial gives you a step-by-step description on how to use `wg-blimp`.
 
 ## Obtaining test data
 
-We provide a small toy dataset based on lambda phage DNA. The following download contains read data in .fastq format and the lambda reference sequence in .fasta format: [https://uni-muenster.sciebo.de/s/7vpqRSEATYcvlnP](https://uni-muenster.sciebo.de/s/7vpqRSEATYcvlnP)
+We provide a small toy dataset based on a subsampled dataset containing blood and sperm methylomes. The following download contains read data in .fastq format and the reference sequence in .fasta format: [https://uni-muenster.sciebo.de/s/7vpqRSEATYcvlnP](https://uni-muenster.sciebo.de/s/7vpqRSEATYcvlnP). Please note that the results created by this test run are not meant for downstream analysis, and should only be seen as a feature demonstration.
 
 After extraction you should see a folder `fastq` containing read data and the file `chr22.fasta` containing the reference. There are 4 test samples in total: blood1, blood2, sperm1 and sperm2.
 
