@@ -23,7 +23,7 @@ For more details or troubleshooting installing Bioconda, see [https://bioconda.g
 
 Once Bioconda is available, you may install `wg-blimp` using the following command:
 ```
-conda create -n wg-blimp wg-blimp python=3.6.7 r-base=3.6.1
+conda create -n wg-blimp wg-blimp python=3.6.7 r-base=3.6.2
 ```
 Please note that `python` and `r-base` are set to specific versions to significantly speed up conda dependency solving (for more details, see https://github.com/bioconda/bioconda-recipes/issues/13774).
 This will create a new `conda` environment containing the `wg-blimp` installation. The installation process will require ~3GB of space and might take a while because all tools used by `wg-blimp` need to be downloaded and installed. Creating a fresh environment is highly advised to prevent incompatibilities causing errors. `R` packages are not included in the `conda` environment and will be installed on-demand when running the analysis pipeline (this further speeds up conda dependency solving and prevents some other minor technical issues).
