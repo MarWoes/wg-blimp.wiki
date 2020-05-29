@@ -85,7 +85,7 @@ to actually invoke runing the whole pipeline. If everything runs without errors,
 When dealing with analysis pipelines it is often useful to inspect and manually change analysis parameters if necessary. `wg-blimp` provides commands to first create a configuration file, and then run the analysis workflow from the configuration file. To create a configuration file, you may use the command:
 
 ```
-wg-blimp create-config --cores-per-job=4 chr22.fasta blood1,blood2 sperm1,sperm2 results-from-config wg-blimp-config.yaml
+wg-blimp create-config --cores-per-job=4 fastq/ chr22.fasta blood1,blood2 sperm1,sperm2 results-from-config wg-blimp-config.yaml
 ```
 
 This syntax is very similar to the `wg-blimp run-snakemake` command, but instead of running the whole workflow, only a file `wg-blimp-config.yaml` will be created. In this file, you may change parameters as you wish, and run the workflow later on (see [README](https://github.com/MarWoes/wg-blimp) for details on available parameters). Once you are satisfied with your configuration file, you can use
