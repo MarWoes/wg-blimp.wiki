@@ -70,12 +70,12 @@ to get a detailed information about the syntax for running the whole workflow. M
 Before actually invoking a computationally heavy workflow, it is usually recommended to perform a dry run to see if everything is set up correctly:
 
 ```
-wg-blimp run-snakemake fastq/ chr22.fasta blood1,blood2 sperm1,sperm2 results --dry-run
+wg-blimp run-snakemake --cores=8 fastq/ chr22.fasta blood1,blood2 sperm1,sperm2 results --dry-run
 ```
 If you are satisfied with the steps executed, you may use
 
 ```
-wg-blimp run-snakemake fastq/ chr22.fasta blood1,blood2 sperm1,sperm2 results --cores=8
+wg-blimp run-snakemake --cores=8 fastq/ chr22.fasta blood1,blood2 sperm1,sperm2 results 
 ```
 
 to actually invoke runing the whole pipeline. If everything runs without errors, a folder `results` containing all analysis data will show up. This folder contains the annotated DMR lists as well as methylation reports and QC data. Please note that a configuration file `results/config.yaml` is automatically generated to see which parameters have been used.
@@ -90,7 +90,7 @@ wg-blimp create-config --cores-per-job=4 fastq/ chr22.fasta blood1,blood2 sperm1
 
 This syntax is very similar to the `wg-blimp run-snakemake` command, but instead of running the whole workflow, only a file `wg-blimp-config.yaml` will be created. In this file, you may change parameters as you wish, and run the workflow later on (see [README](https://github.com/MarWoes/wg-blimp) for details on available parameters). Once you are satisfied with your configuration file, you can use
 ```
-wg-blimp run-snakemake-from-config wg-blimp-config.yaml --cores=8
+wg-blimp run-snakemake-from-config --cores=8 wg-blimp-config.yaml 
 ```
 to invoke the actual analysis.
 
