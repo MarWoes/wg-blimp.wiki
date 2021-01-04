@@ -94,7 +94,7 @@ wg-blimp run-snakemake-from-config --cores=8 wg-blimp-config.yaml
 to invoke the actual analysis.
 
 ### Accessing the Shiny interface
-Once Snakemake finishes exectuion, you may use `wg-blimp`'s user interface to inspect the analysis results. To start a Shiny web server, you can use the command:
+Once Snakemake finishes execution, you may use `wg-blimp`'s user interface to inspect the analysis results. To start a Shiny web server, you can use the command:
 ```
 wg-blimp run-shiny results/config.yaml
 ```
